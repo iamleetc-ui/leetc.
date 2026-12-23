@@ -97,9 +97,6 @@
   .map-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
   .map-top { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .map-label { font-size: 14px; font-weight: 800; }
-  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
-  .seg-btn { padding: 6px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
   .mode-bar { padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   .mode-bar::-webkit-scrollbar { display: none; }
   .m-btn { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); white-space: nowrap; }
@@ -107,7 +104,6 @@
 
   .map-stage { width: 100%; height: 290px; position: relative; background: var(--soft); overflow: hidden; }
   .map-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .map-fallback { padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
   .map-caption { padding: 8px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
   .map-actions { padding: 12px 14px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); }
 
@@ -185,14 +181,9 @@
       <aside class="map-sticky">
         <div class="map-card" id="mapCard">
           <div class="map-top">
-            <div class="map-label">每日路線圖</div>
-            <div class="seg" role="tablist">
-              <button class="seg-btn active" data-map="svg">示意圖</button>
-              <button class="seg-btn" data-map="amap">高德</button>
-              <button class="seg-btn" data-map="google">Google</button>
-            </div>
+            <div class="map-label">每日路線圖（Google Maps）</div>
           </div>
-          <div class="mode-bar" id="modeBar" style="display:none;"></div>
+          <div class="mode-bar" id="modeBar"></div>
           <div class="map-stage" id="mapStage"></div>
           <div class="map-caption" id="mapCaption"></div>
           <div class="map-actions" id="mapActions"></div>
@@ -274,28 +265,28 @@
 
 <script>
 const POIS = {
-  hgh_t4:       { gcj:[120.437348,30.230710], wgs:[120.4328,30.2330], name:"杭州萧山国际机场T4航站楼", label:"蕭山機場 T4", sx:560, sy:205 },
-  hotel:        { gcj:[120.007492,30.283153], wgs:[120.0028,30.2856], name:"杭州万豪行政公寓", label:"萬豪公寓", sx:72,  sy:148 },
-  liangzhu_roof:{ gcj:[120.008501,30.367368], wgs:[120.0038,30.3698], name:"良渚文化艺术中心大屋顶", label:"大屋頂", sx:95,  sy:48 },
-  meilizhou:    { gcj:[120.003688,30.361552], wgs:[119.9990,30.3640], name:"美丽洲堂", label:"美麗洲堂", sx:56,  sy:82 },
-  yuniaoji:     { gcj:[120.010306,30.366373], wgs:[120.0056,30.3688], name:"良渚玉鸟集", label:"玉鳥集", sx:150, sy:72 },
-  xixi:         { gcj:[120.064807,30.267697], wgs:[120.0600,30.2700], name:"西溪国家湿地公园", label:"西溪濕地", sx:148, sy:164 },
-  lingyin:      { gcj:[120.101510,30.240827], wgs:[120.0967,30.2431], name:"灵隐寺", label:"靈隱寺", sx:196, sy:196 },
-  faxi:         { gcj:[120.093613,30.227724], wgs:[120.0888,30.2300], name:"上天竺法喜讲寺", label:"法喜寺", sx:168, sy:226 },
-  longjing:     { gcj:[120.110299,30.220225], wgs:[120.1055,30.2225], name:"龙井村", label:"龍井村", sx:216, sy:244 },
-  caa_xiangshan:{ gcj:[120.077006,30.154008], wgs:[120.0722,30.1563], name:"中国美术学院象山校区", label:"美院象山", sx:152, sy:276 },
-  gongchen:     { gcj:[120.138256,30.318111], wgs:[120.1335,30.3204], name:"拱宸桥", label:"拱宸橋", sx:250, sy:92 },
-  xiaohe:       { gcj:[120.135062,30.307213], wgs:[120.1303,30.3095], name:"小河直街", label:"小河直街", sx:242, sy:126 },
-  huanglong:    { gcj:[120.133562,30.263710], wgs:[120.1288,30.2660], name:"黄龙国际中心", label:"黃龍商圈", sx:242, sy:168 },
-  west_lake:    { gcj:[120.156502,30.253875], wgs:[120.1518,30.2562], name:"西湖湖滨公园", label:"西湖湖濱", sx:288, sy:186 },
-  hangzhou_rest:{ gcj:[120.163482,30.250963], wgs:[120.1588,30.2533], name:"杭州酒家(延安路店)", label:"杭州酒家", sx:332, sy:182 },
-  wulin_night:  { gcj:[120.161289,30.261668], wgs:[120.1566,30.2640], name:"武林夜市", label:"武林夜市", sx:312, sy:152 },
-  leifeng:      { gcj:[120.148323,30.231187], wgs:[120.1436,30.2335], name:"雷峰塔景区", label:"雷峰塔", sx:276, sy:224 },
-  hefang:       { gcj:[120.169164,30.239051], wgs:[120.1645,30.2414], name:"清河坊历史街区", label:"河坊街", sx:336, sy:212 },
-  xinzhouji:    { gcj:[120.170260,30.234849], wgs:[120.1656,30.2372], name:"新周记(鼓楼店)", label:"新周記", sx:364, sy:232 },
-  mao:          { gcj:[120.174148,30.226841], wgs:[120.1695,30.2292], name:"MAO Livehouse杭州", label:"MAO Livehouse", sx:356, sy:256 },
-  city_balcony: { gcj:[120.217530,30.242569], wgs:[120.2130,30.2450], name:"钱江新城城市阳台", label:"城市陽台", sx:426, sy:196 },
-  qushui:       { gcj:[120.227508,30.232057], wgs:[120.2230,30.2345], name:"曲水兰亭(杭州城东店)", label:"曲水蘭亭", sx:466, sy:232 },
+  hgh_t4:       { gcj:[120.437348,30.230710], wgs:[120.4328,30.2330], name:"杭州萧山国际机场T4航站楼", label:"蕭山機場 T4" },
+  hotel:        { gcj:[120.007492,30.283153], wgs:[120.0028,30.2856], name:"杭州万豪行政公寓", label:"萬豪公寓" },
+  liangzhu_roof:{ gcj:[120.008501,30.367368], wgs:[120.0038,30.3698], name:"良渚文化艺术中心大屋顶", label:"大屋頂" },
+  meilizhou:    { gcj:[120.003688,30.361552], wgs:[119.9990,30.3640], name:"美丽洲堂", label:"美麗洲堂" },
+  yuniaoji:     { gcj:[120.010306,30.366373], wgs:[120.0056,30.3688], name:"良渚玉鸟集", label:"玉鳥集" },
+  xixi:         { gcj:[120.064807,30.267697], wgs:[120.0600,30.2700], name:"西溪国家湿地公园", label:"西溪濕地" },
+  lingyin:      { gcj:[120.101510,30.240827], wgs:[120.0967,30.2431], name:"灵隐寺", label:"靈隱寺" },
+  faxi:         { gcj:[120.093613,30.227724], wgs:[120.0888,30.2300], name:"上天竺法喜讲寺", label:"法喜寺" },
+  longjing:     { gcj:[120.110299,30.220225], wgs:[120.1055,30.2225], name:"龙井村", label:"龍井村" },
+  caa_xiangshan:{ gcj:[120.077006,30.154008], wgs:[120.0722,30.1563], name:"中国美术学院象山校区", label:"美院象山" },
+  gongchen:     { gcj:[120.138256,30.318111], wgs:[120.1335,30.3204], name:"拱宸桥", label:"拱宸橋" },
+  xiaohe:       { gcj:[120.135062,30.307213], wgs:[120.1303,30.3095], name:"小河直街", label:"小河直街" },
+  huanglong:    { gcj:[120.133562,30.263710], wgs:[120.1288,30.2660], name:"黄龙国际中心", label:"黃龍商圈" },
+  west_lake:    { gcj:[120.156502,30.253875], wgs:[120.1518,30.2562], name:"西湖湖滨公园", label:"西湖湖濱" },
+  hangzhou_rest:{ gcj:[120.163482,30.250963], wgs:[120.1588,30.2533], name:"杭州酒家(延安路店)", label:"杭州酒家" },
+  wulin_night:  { gcj:[120.161289,30.261668], wgs:[120.1566,30.2640], name:"武林夜市", label:"武林夜市" },
+  leifeng:      { gcj:[120.148323,30.231187], wgs:[120.1436,30.2335], name:"雷峰塔景区", label:"雷峰塔" },
+  hefang:       { gcj:[120.169164,30.239051], wgs:[120.1645,30.2414], name:"清河坊历史街区", label:"河坊街" },
+  xinzhouji:    { gcj:[120.170260,30.234849], wgs:[120.1656,30.2372], name:"新周记(鼓楼店)", label:"新周記" },
+  mao:          { gcj:[120.174148,30.226841], wgs:[120.1695,30.2292], name:"MAO Livehouse杭州", label:"MAO Livehouse" },
+  city_balcony: { gcj:[120.217530,30.242569], wgs:[120.2130,30.2450], name:"钱江新城城市阳台", label:"城市陽台" },
+  qushui:       { gcj:[120.227508,30.232057], wgs:[120.2230,30.2345], name:"曲水兰亭(杭州城东店)", label:"曲水蘭亭" },
 };
 
 const DAYS = [
@@ -368,7 +359,7 @@ const DAYS = [
     ]}
 ];
 
-let state = { day:1, mapMode:"svg", transMode:"car", gmapFocus:"route", track:"all", activePoi:null, doneStops:{} };
+let state = { day:1, transMode:"car", gmapFocus:"route", track:"all", activePoi:null, doneStops:{} };
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -378,7 +369,6 @@ function showToast(msg) {
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   document.getElementById("themeBtn").textContent = theme === "light" ? "🌙 深色" : "☀️ 淺色";
-  if (state.mapMode === "svg") renderMap();
 }
 applyTheme("light");
 document.getElementById("themeBtn").addEventListener("click", () => {
@@ -448,8 +438,8 @@ window.openAmapRoute = () => {
   return false;
 };
 window.showGoogleInPage = (id) => {
-  state.mapMode = "google"; state.gmapFocus = id; state.activePoi = id;
-  syncMapSeg(); renderMap();
+  state.gmapFocus = id; state.activePoi = id;
+  renderMap();
   document.getElementById("mapCard").scrollIntoView({ behavior: "smooth", block: "center" });
   showToast(`已切換網頁 Google 地圖：${POIS[id].label}`);
 };
@@ -509,98 +499,16 @@ function renderDay() {
 window.setTrack = (k) => { state.track = k; renderDay(); };
 window.toggleStop = (k, v) => { state.doneStops[k] = v; renderDay(); };
 
-document.querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => { state.mapMode = btn.dataset.map; syncMapSeg(); renderMap(); }));
-function syncMapSeg() { document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.map === state.mapMode)); }
-
-function renderSvgMap(d) {
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  const bg = dark ? "#1b1916" : "#ece8e0";
-  const grid = dark ? "#2b2823" : "#ddd7cb";
-  const water = dark ? "#233738" : "#bfd5d2";
-  const waterEdge = dark ? "#314c4d" : "#9dbab5";
-  const metro = dark ? "#6e8a80" : "#6c8f83";
-  const routeCol = dark ? "#cf966e" : "#8c5a3c";
-  const hotelCol = dark ? "#7da698" : "#2d5a4c";
-  const pinStroke = dark ? "#1b1916" : "#ffffff";
-  const txtMain = dark ? "#f2efe9" : "#1c1917";
-  const txtDim = dark ? "#7c756b" : "#8a8177";
-
-  const line19 = `${POIS.hotel.sx},${POIS.hotel.sy} 200,140 315,126 420,144 ${POIS.hgh_t4.sx},${POIS.hgh_t4.sy}`;
-  const seen = new Map();
-  d.route.forEach((id, i) => { if (!seen.has(id)) seen.set(id, i + 1); });
-  const refs = ["hotel", "liangzhu_roof", "west_lake", "city_balcony", "hgh_t4"];
-  let nodes = "";
-  Object.entries(POIS).forEach(([id, p]) => {
-    const order = seen.get(id), isRoute = order !== undefined;
-    if (!isRoute && !refs.includes(id)) return;
-    const fill = isRoute ? (id === "hotel" ? hotelCol : routeCol) : txtDim;
-    const r = isRoute ? 11 : 4.5;
-    const labelY = p.sy < 68 ? p.sy + 24 : p.sy - 16;
-    const label = id === "hotel" && isRoute ? "公寓" : (isRoute ? `${order}` : "");
-    nodes += `<g style="cursor:pointer" onclick="tapSvgPin('${id}')">`;
-    if (isRoute || state.activePoi === id) nodes += `<circle cx="${p.sx}" cy="${p.sy}" r="${state.activePoi===id?20:16}" fill="${fill}" opacity="0.2"></circle>`;
-    nodes += `<circle cx="${p.sx}" cy="${p.sy}" r="${r}" fill="${fill}" stroke="${pinStroke}" stroke-width="2"></circle>`;
-    if (isRoute) nodes += `<text x="${p.sx}" y="${p.sy + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pinStroke}" font-family="-apple-system,sans-serif">${label}</text>`;
-    nodes += `<text x="${p.sx}" y="${labelY}" text-anchor="middle" font-size="${isRoute?12:10.5}" font-weight="${isRoute?700:500}" fill="${isRoute?txtMain:txtDim}" font-family="-apple-system,PingFang TC,sans-serif">${p.label}</text></g>`;
-  });
-  let routeSvg = "";
-  for (let i = 0; i < d.route.length - 1; i++) {
-    const a = POIS[d.route[i]], b = POIS[d.route[i + 1]];
-    routeSvg += `<line x1="${a.sx}" y1="${a.sy}" x2="${b.sx}" y2="${b.sy}" stroke="${routeCol}" stroke-width="3.5" stroke-linecap="round"></line>`;
-  }
-  return `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="100%" height="100%" style="display:block;background:${bg};" preserveAspectRatio="xMidYMid meet">
-      <rect width="600" height="300" fill="${bg}"></rect>
-      <path d="M0 75 H600 M0 150 H600 M0 225 H600 M120 0 V300 M240 0 V300 M360 0 V300 M480 0 V300" stroke="${grid}" stroke-width="1"></path>
-      <path d="M120 305 C210 270, 320 248, 420 212 C495 184, 555 152, 608 134 L608 164 C550 185, 488 214, 418 242 C320 278, 225 296, 175 308 Z" fill="${water}"></path>
-      <path d="M248 0 C252 60, 246 112, 236 156" fill="none" stroke="${water}" stroke-width="6" stroke-linecap="round"></path>
-      <ellipse cx="276" cy="196" rx="28" ry="24" fill="${water}" stroke="${waterEdge}" stroke-width="1.5"></ellipse>
-      <text x="276" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="${waterEdge}" font-family="PingFang TC,sans-serif">西湖</text>
-      <path d="M124 156 C140 146, 168 152, 166 170 C164 182, 134 184, 124 170 Z" fill="${water}" opacity="0.8"></path>
-      <polyline points="${line19}" fill="none" stroke="${metro}" stroke-width="2" stroke-dasharray="5 5" opacity="0.65"></polyline>
-      <text x="488" y="148" font-size="10" font-weight="600" fill="${metro}" font-family="PingFang TC,sans-serif">19號快線</text>
-      <text x="424" y="236" font-size="10" font-weight="600" fill="${waterEdge}" font-family="PingFang TC,sans-serif">錢塘江</text>
-      ${routeSvg}
-      ${nodes}
-    </svg>
-  `;
-}
-window.tapSvgPin = (id) => {
-  state.activePoi = id; renderMap();
-  const el = document.querySelector(`[id$="-${id}"]`);
-  if (el) { document.querySelectorAll(".stop-card").forEach(c => c.classList.remove("focus")); el.classList.add("focus"); el.scrollIntoView({ behavior:"smooth", block:"center" }); }
-};
 function renderMap() {
   const d = DAYS.find(x => x.day === state.day);
   const stage = document.getElementById("mapStage"), modeBar = document.getElementById("modeBar");
   const caption = document.getElementById("mapCaption"), actions = document.getElementById("mapActions");
-  if (state.mapMode === "svg") {
-    modeBar.style.display = "none";
-    stage.innerHTML = renderSvgMap(d);
-    caption.innerHTML = `<span>${state.activePoi ? "已選："+POIS[state.activePoi].label : "點選地標可定位下方行程"}</span><span>共 ${new Set(d.route).size} 個地點</span>`;
-    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${getAmapRouteNative(d.route, state.transMode)}" onclick="return openAmapRoute()">高德 App 導航</a><button class="btn btn-outline" onclick="state.mapMode='google';state.gmapFocus='route';syncMapSeg();renderMap();">Google 內嵌</button>`;
-  } else if (state.mapMode === "amap") {
-    modeBar.style.display = "flex";
-    modeBar.innerHTML = [["car","駕車"],["bus","大眾運輸"]].map(([k,l]) => `<button class="m-btn ${state.transMode===k?"active":""}" onclick="setTransMode('${k}')">${l}</button>`).join("");
-    const routeNames = [...new Set(d.route)].map(id => POIS[id].label).join(" → ");
-    stage.innerHTML = `
-      <div class="map-fallback">
-        <div style="font-weight:800;color:var(--text);font-size:15px;">高德地圖不支援網頁內嵌路線</div>
-        <div>模式：${state.transMode === "bus" ? "大眾運輸" : "駕車"} · ${routeNames}</div>
-        <div>請直接點選下方按鈕喚起高德地圖 App，或切至 Google 查看網頁內嵌地圖。</div>
-      </div>`;
-    caption.innerHTML = `<span>高德 App 喚起模式</span><span>${state.transMode === "bus" ? "公交/地鐵" : "駕車"}</span>`;
-    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${getAmapRouteNative(d.route, state.transMode)}" onclick="return openAmapRoute()">直接開啟高德 App</a><button class="btn btn-outline" onclick="state.mapMode='google';state.gmapFocus='route';syncMapSeg();renderMap();">改看 Google</button>`;
-  } else {
-    modeBar.style.display = "flex";
-    const uniqueIds = [...new Set(d.route)];
-    modeBar.innerHTML = `<button class="m-btn ${state.gmapFocus==="route"?"active":""}" onclick="setGmapFocus('route')">整日路線</button>` + uniqueIds.map(i => `<button class="m-btn ${state.gmapFocus===i?"active":""}" onclick="setGmapFocus('${i}')">${POIS[i].label}</button>`).join("");
-    stage.innerHTML = `<iframe src="${googleEmbedUrl(d)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
-    caption.innerHTML = `<span>Google 地圖 · ${state.gmapFocus==="route"?"整日路線":POIS[state.gmapFocus].label}</span><span>網頁內直接顯示</span>`;
-    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${state.gmapFocus==='route'?getAmapRouteNative(d.route,state.transMode):getAmapMarkerNative(state.gmapFocus)}" onclick="return ${state.gmapFocus==='route'?'openAmapRoute()':`openAmapMarker('${state.gmapFocus}')`}">用高德 App 導航</a><button class="btn btn-outline" onclick="state.mapMode='svg';syncMapSeg();renderMap();">回示意圖</button>`;
-  }
+  const uniqueIds = [...new Set(d.route)];
+  modeBar.innerHTML = `<button class="m-btn ${state.gmapFocus==="route"?"active":""}" onclick="setGmapFocus('route')">整日路線</button>` + uniqueIds.map(i => `<button class="m-btn ${state.gmapFocus===i?"active":""}" onclick="setGmapFocus('${i}')">${POIS[i].label}</button>`).join("");
+  stage.innerHTML = `<iframe src="${googleEmbedUrl(d)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+  caption.innerHTML = `<span>Google 地圖 · ${state.gmapFocus==="route"?"整日路線":POIS[state.gmapFocus].label}</span><span>網頁內直接顯示</span>`;
+  actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${state.gmapFocus==='route'?getAmapRouteNative(d.route,state.transMode):getAmapMarkerNative(state.gmapFocus)}" onclick="return ${state.gmapFocus==='route'?'openAmapRoute()':`openAmapMarker('${state.gmapFocus}')`}">用高德 App 導航</a>`;
 }
-window.setTransMode = (m) => { state.transMode = m; renderMap(); };
 window.setGmapFocus = (f) => { state.gmapFocus = f; renderMap(); };
 
 document.getElementById("hotelAmapBtn").addEventListener("click", (e) => { e.preventDefault(); openAmapMarker("hotel"); });
