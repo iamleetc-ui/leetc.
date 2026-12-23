@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>杭州七天六夜｜杭州見習</title>
+<style>
+  :root, [data-theme="light"] {
+    --bg: #f5f2ec;
+    --card: #ffffff;
+    --soft: #eeeae1;
+    --line: #e3ded4;
+    --line-strong: #cfc8bc;
+    --text: #1c1917;
+    --muted: #665f57;
+    --faint: #8f877d;
+    --accent: #2d5a4c;
+    --accent-ink: #ffffff;
+    --accent-soft: #e6efea;
+    --earth: #8c5a3c;
+    --earth-soft: #f5ebe4;
+    --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+  }
+  [data-theme="dark"] {
+    --bg: #151412;
+    --card: #1e1c19;
+    --soft: #282521;
+    --line: #322e29;
+    --line-strong: #46413a;
+    --text: #f2efe9;
+    --muted: #a69e93;
+    --faint: #7c756b;
+    --accent: #7da698;
+    --accent-ink: #121715;
+    --accent-soft: #212c28;
+    --earth: #cf966e;
+    --earth-soft: #2d241d;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    font-size: 15px; line-height: 1.6; overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .header { position: sticky; top: 0; z-index: 40; background: var(--card); border-bottom: 1px solid var(--line); }
+  .header-inner { max-width: 960px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { font-size: 16px; font-weight: 800; letter-spacing: 0.04em; }
+  .brand span { font-size: 12px; font-weight: 500; color: var(--muted); margin-left: 8px; }
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line-strong); background: var(--bg); color: var(--text);
+    font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  }
+  .subnav {
+    max-width: 960px; margin: 0 auto; padding: 0 16px; display: flex; gap: 18px;
+    overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line);
+  }
+  .subnav::-webkit-scrollbar { display: none; }
+  .nav-btn { padding: 10px 2px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; }
+  .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 64px; }
+
+  .hero {
+    margin-bottom: 16px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+  }
+  .hero-title { font-size: 22px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; }
+  .hero-meta { margin-top: 6px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+
+  .day-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; scrollbar-width: none; }
+  .day-strip::-webkit-scrollbar { display: none; }
+  .day-btn { flex: 0 0 auto; min-width: 82px; padding: 9px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); text-align: center; }
+  .day-btn .dd { font-size: 14px; font-weight: 800; color: var(--text); }
+  .day-btn .dw, .day-btn .dt { font-size: 11px; color: var(--muted); margin-top: 1px; white-space: nowrap; }
+  .day-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .day-btn.active .dd, .day-btn.active .dw, .day-btn.active .dt { color: var(--accent-ink); }
+
+  .day-grid { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 860px) {
+    .day-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: start; gap: 18px; }
+    .map-sticky { position: sticky; top: 108px; }
+  }
+
+  .day-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+  .day-kicker { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .day-title { font-size: 19px; font-weight: 800; margin-top: 2px; line-height: 1.3; }
+  .day-sub { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
+  .day-note { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: var(--earth-soft); color: var(--earth); font-size: 12.5px; font-weight: 600; }
+
+  .track-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .track-btn { padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); }
+  .track-btn.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+
+  .map-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+  .map-top { padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .map-label { font-size: 14px; font-weight: 800; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--soft); border: 1px solid var(--line); }
+  .seg-btn { padding: 6px 11px; border-radius: 7px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .mode-bar { padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--bg); display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .mode-bar::-webkit-scrollbar { display: none; }
+  .m-btn { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--card); color: var(--muted); white-space: nowrap; }
+  .m-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+  .map-stage { width: 100%; height: 290px; position: relative; background: var(--soft); overflow: hidden; }
+  .map-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .map-fallback { padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+  .map-caption { padding: 8px 14px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); background: var(--bg); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .map-actions { padding: 12px 14px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid var(--line); }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border-radius: 10px; font-size: 13px; font-weight: 700; }
+  .btn-primary { background: var(--accent); color: var(--accent-ink); }
+  .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--line-strong); }
+  .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 12.5px; border-radius: 9px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .stop-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+  .stop-card.done { opacity: 0.56; }
+  .stop-card.done .stop-title { text-decoration: line-through; }
+  .stop-card.focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .stop-top { display: flex; align-items: flex-start; gap: 11px; }
+  .stop-idx { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+  .stop-main { flex: 1; min-width: 0; }
+  .stop-time { font-size: 12.5px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
+  .stop-tag { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--soft); padding: 1px 8px; border-radius: 999px; }
+  .stop-tag.must { background: var(--earth-soft); color: var(--earth); }
+  .stop-title { font-size: 16px; font-weight: 800; margin-top: 3px; line-height: 1.35; }
+  .stop-desc { font-size: 14px; color: var(--muted); margin-top: 5px; line-height: 1.6; }
+  .stop-foot { margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .stop-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chk-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+  .chk-lbl input { width: 17px; height: 17px; accent-color: var(--accent); }
+
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+  @media (min-width: 720px) { .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+  .card h2 { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+  .fl-box { padding: 13px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 10px; }
+  .fl-box:last-child { margin-bottom: 0; }
+  .fl-head { font-size: 12px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .fl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .fl-t { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fl-c { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .fl-mid { flex: 1; text-align: center; font-size: 11.5px; color: var(--muted); border-bottom: 1px dashed var(--line-strong); padding-bottom: 4px; }
+  .fl-note { font-size: 12px; color: var(--earth); font-weight: 600; margin-top: 8px; }
+
+  .dist-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+  .dist-table th, .dist-table td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+  .dist-table th { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .checklist { display: flex; flex-direction: column; gap: 8px; }
+  .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); cursor: pointer; font-size: 14px; }
+  .check-row input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+  .check-row.checked { opacity: 0.55; text-decoration: line-through; }
+
+  .slider-row { margin-bottom: 12px; font-size: 13.5px; }
+  .slider-row label { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); font-weight: 600; }
+  .slider-row label span { color: var(--text); font-variant-numeric: tabular-nums; }
+  .slider-row input { width: 100%; accent-color: var(--accent); }
+  .total-box { padding: 14px; border-radius: 12px; background: var(--accent-soft); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .total-box .tv { font-size: 23px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  .step-item { display: flex; gap: 12px; padding: 13px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 10px; font-size: 14px; }
+  .step-num { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
+  .step-item h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+  .step-item p { font-size: 13.5px; color: var(--muted); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: .22s ease; z-index: 60;
+    max-width: 90vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .footer { margin-top: 32px; text-align: center; font-size: 12px; color: var(--faint); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">杭州見習<span>1/24 – 1/30</span></div>
+    <button class="theme-toggle" id="themeBtn" aria-label="切換深色或淺色模式">🌙 深色</button>
+  </div>
+  <nav class="subnav" role="tablist">
+    <button class="nav-btn active" data-tab="itinerary">行程</button>
+    <button class="nav-btn" data-tab="flights">航班住宿</button>
+    <button class="nav-btn" data-tab="guide">清單預算</button>
+    <button class="nav-btn" data-tab="sites">上架教學</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="hero-title">杭州七天六夜</h1>
+    <div class="hero-meta">
+      <span>2027/01/24 (日) – 01/30 (六)</span>
+      <span>杭州萬豪行政公寓</span>
+      <span>領隊：鎮鴻</span>
+      <span>必訪：安藤忠雄大屋頂</span>
+    </div>
+  </section>
+
+  <section id="tab-itinerary" class="tab-pane active">
+    <div class="day-strip" id="dayStrip"></div>
+    <div class="day-grid">
+      <div>
+        <div class="day-card" id="dayCard"></div>
+        <div id="trackWrap"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+      <aside class="map-sticky">
+        <div class="map-card" id="mapCard">
+          <div class="map-top">
+            <div class="map-label">每日路線圖</div>
+            <div class="seg" role="tablist">
+              <button class="seg-btn active" data-map="svg">示意圖</button>
+              <button class="seg-btn" data-map="amap">高德</button>
+              <button class="seg-btn" data-map="google">Google</button>
+            </div>
+          </div>
+          <div class="mode-bar" id="modeBar" style="display:none;"></div>
+          <div class="map-stage" id="mapStage"></div>
+          <div class="map-caption" id="mapCaption"></div>
+          <div class="map-actions" id="mapActions"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-flights" class="tab-pane stack">
+    <div class="two-col">
+      <div class="card">
+        <h2>國泰航空轉機組</h2>
+        <div class="fl-box">
+          <div class="fl-head"><span>去程 · 1/24 (日)</span><span>CX461 → CX962</span></div>
+          <div class="fl-row">
+            <div><div class="fl-t">12:25</div><div class="fl-c">TPE T1</div></div>
+            <div class="fl-mid">HKG 轉 1h20m</div>
+            <div style="text-align:right;"><div class="fl-t">18:15</div><div class="fl-c">HGH T4</div></div>
+          </div>
+        </div>
+        <div class="fl-box">
+          <div class="fl-head"><span>回程 · 1/30 (六)</span><span>CX959 → CX472</span></div>
+          <div class="fl-row">
+            <div><div class="fl-t">11:25</div><div class="fl-c">HGH T4</div></div>
+            <div class="fl-mid">HKG 轉 1h40m</div>
+            <div style="text-align:right;"><div class="fl-t">17:35</div><div class="fl-c">TPE T1</div></div>
+          </div>
+          <div class="fl-note">建議 08:15–08:30 自公寓出發</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>台北直飛組</h2>
+        <div class="fl-box">
+          <div class="fl-head"><span>去程 · 1/24 (日)</span><span>直飛</span></div>
+          <div class="fl-row">
+            <div><div class="fl-t">16:25</div><div class="fl-c">TPE T2</div></div>
+            <div class="fl-mid">1h 50m</div>
+            <div style="text-align:right;"><div class="fl-t">18:15</div><div class="fl-c">HGH T4</div></div>
+          </div>
+        </div>
+        <div class="fl-box">
+          <div class="fl-head"><span>回程 · 1/30 (六)</span><span>直飛</span></div>
+          <div class="fl-row">
+            <div><div class="fl-t">21:25</div><div class="fl-c">HGH T4</div></div>
+            <div class="fl-mid">1h 55m</div>
+            <div style="text-align:right;"><div class="fl-t">23:20</div><div class="fl-c">TPE T2</div></div>
+          </div>
+          <div class="fl-note">建議 18:15 左右自公寓出發</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>杭州萬豪行政公寓（6 晚）</h2>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:6px;">浙江省杭州市餘杭區聯創街 89 號 3 幢 EFC 歐美金融城</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">地鐵：良睦路站（5 號線／19 號線機場快線），步行約 50 公尺</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <a class="btn btn-primary btn-sm" id="hotelAmapBtn" href="#">高德 App 定位</a>
+        <button class="btn btn-outline btn-sm" id="hotelGmapBtn">在網頁查看 Google 地圖</button>
+      </div>
+      <table class="dist-table">
+        <thead><tr><th>目的地</th><th>打車</th><th>地鐵</th></tr></thead>
+        <tbody>
+          <tr><td>蕭山機場 T4</td><td>55–70 分</td><td>19 號線直達 60–65 分</td></tr>
+          <tr><td>西溪濕地</td><td>15–20 分</td><td>—</td></tr>
+          <tr><td>良渚大屋頂</td><td>25–30 分</td><td>同屬餘杭區</td></tr>
+          <tr><td>靈隱寺 / 龍井</td><td>30–35 分</td><td>建議包車</td></tr>
+          <tr><td>西湖湖濱</td><td>35–45 分</td><td>5 轉 1 號線</td></tr>
+          <tr><td>錢江新城</td><td>45–55 分</td><td>19 轉 9 號線</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="tab-guide" class="tab-pane stack">
+    <div class="two-col">
+      <div class="card"><h2>行前清單</h2><div class="checklist" id="prepList"></div></div>
+      <div class="card">
+        <h2>每人預算試算</h2>
+        <div class="slider-row"><label>餐飲 / 天<span id="vFood">¥320</span></label><input type="range" id="sFood" min="150" max="800" step="10" value="320"></div>
+        <div class="slider-row"><label>酒水娛樂 / 天<span id="vDrink">¥200</span></label><input type="range" id="sDrink" min="0" max="800" step="20" value="200"></div>
+        <div class="slider-row"><label>交通分攤（7 天）<span id="vTrans">¥650</span></label><input type="range" id="sTrans" min="200" max="2000" step="50" value="650"></div>
+        <div class="slider-row"><label>門票 / 湯泉 / 足浴<span id="vAct">¥1,200</span></label><input type="range" id="sAct" min="300" max="3500" step="50" value="1200"></div>
+        <div class="total-box"><div style="font-size:13px;color:var(--muted);font-weight:700;" id="bRmb">¥4,970 / 人</div><div class="tv" id="bTwd">NT$ 22,365</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>實用提醒</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;">
+        ・1 月底杭州氣溫約 2°C–10°C，室內暖氣強，建議洋蔥式穿搭與好走防滑鞋。<br>
+        ・出發前下載高德地圖、大眾點評、美團外賣，並開通支付寶／微信綁卡與 eSIM。<br>
+        ・1/25（週一）大屋頂館內與多數博物館閉館，故行程已安排在 1/26（週二）。
+      </p>
+    </div>
+  </section>
+
+  <section id="tab-sites" class="tab-pane">
+    <div class="card">
+      <h2>上架 Google Sites</h2>
+      <div class="step-item"><div class="step-num">1</div><div><h4>建立空白網站</h4><p>打開 sites.google.com，點選「空白網站」，可將預設頁首刪除讓畫面更乾淨。</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><h4>貼入內嵌程式碼</h4><p>右側「插入 → 內嵌 → 內嵌程式碼」，將完整 HTML 複製貼上後插入。</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><h4>拉滿寬度與高度</h4><p>拖曳為滿版寬度、高度拉長約 1200–1600px，手機與電腦皆可順暢瀏覽。</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><h4>公開連結並阻擋搜尋</h4><p>點右上角「發布」→ 權限設為「所有人（公開）」→ 勾選「要求公開搜尋引擎不要顯示我的網站」→ 發布。</p></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">杭州見習 · 2027/01/24 – 01/30</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const POIS = {
+  hgh_t4:       { gcj:[120.437348,30.230710], wgs:[120.4328,30.2330], name:"杭州萧山国际机场T4航站楼", label:"蕭山機場 T4", sx:560, sy:205 },
+  hotel:        { gcj:[120.007492,30.283153], wgs:[120.0028,30.2856], name:"杭州万豪行政公寓", label:"萬豪公寓", sx:72,  sy:148 },
+  liangzhu_roof:{ gcj:[120.008501,30.367368], wgs:[120.0038,30.3698], name:"良渚文化艺术中心大屋顶", label:"大屋頂", sx:95,  sy:48 },
+  meilizhou:    { gcj:[120.003688,30.361552], wgs:[119.9990,30.3640], name:"美丽洲堂", label:"美麗洲堂", sx:56,  sy:82 },
+  yuniaoji:     { gcj:[120.010306,30.366373], wgs:[120.0056,30.3688], name:"良渚玉鸟集", label:"玉鳥集", sx:150, sy:72 },
+  xixi:         { gcj:[120.064807,30.267697], wgs:[120.0600,30.2700], name:"西溪国家湿地公园", label:"西溪濕地", sx:148, sy:164 },
+  lingyin:      { gcj:[120.101510,30.240827], wgs:[120.0967,30.2431], name:"灵隐寺", label:"靈隱寺", sx:196, sy:196 },
+  faxi:         { gcj:[120.093613,30.227724], wgs:[120.0888,30.2300], name:"上天竺法喜讲寺", label:"法喜寺", sx:168, sy:226 },
+  longjing:     { gcj:[120.110299,30.220225], wgs:[120.1055,30.2225], name:"龙井村", label:"龍井村", sx:216, sy:244 },
+  caa_xiangshan:{ gcj:[120.077006,30.154008], wgs:[120.0722,30.1563], name:"中国美术学院象山校区", label:"美院象山", sx:152, sy:276 },
+  gongchen:     { gcj:[120.138256,30.318111], wgs:[120.1335,30.3204], name:"拱宸桥", label:"拱宸橋", sx:250, sy:92 },
+  xiaohe:       { gcj:[120.135062,30.307213], wgs:[120.1303,30.3095], name:"小河直街", label:"小河直街", sx:242, sy:126 },
+  huanglong:    { gcj:[120.133562,30.263710], wgs:[120.1288,30.2660], name:"黄龙国际中心", label:"黃龍商圈", sx:242, sy:168 },
+  west_lake:    { gcj:[120.156502,30.253875], wgs:[120.1518,30.2562], name:"西湖湖滨公园", label:"西湖湖濱", sx:288, sy:186 },
+  hangzhou_rest:{ gcj:[120.163482,30.250963], wgs:[120.1588,30.2533], name:"杭州酒家(延安路店)", label:"杭州酒家", sx:332, sy:182 },
+  wulin_night:  { gcj:[120.161289,30.261668], wgs:[120.1566,30.2640], name:"武林夜市", label:"武林夜市", sx:312, sy:152 },
+  leifeng:      { gcj:[120.148323,30.231187], wgs:[120.1436,30.2335], name:"雷峰塔景区", label:"雷峰塔", sx:276, sy:224 },
+  hefang:       { gcj:[120.169164,30.239051], wgs:[120.1645,30.2414], name:"清河坊历史街区", label:"河坊街", sx:336, sy:212 },
+  xinzhouji:    { gcj:[120.170260,30.234849], wgs:[120.1656,30.2372], name:"新周记(鼓楼店)", label:"新周記", sx:364, sy:232 },
+  mao:          { gcj:[120.174148,30.226841], wgs:[120.1695,30.2292], name:"MAO Livehouse杭州", label:"MAO Livehouse", sx:356, sy:256 },
+  city_balcony: { gcj:[120.217530,30.242569], wgs:[120.2130,30.2450], name:"钱江新城城市阳台", label:"城市陽台", sx:426, sy:196 },
+  qushui:       { gcj:[120.227508,30.232057], wgs:[120.2230,30.2345], name:"曲水兰亭(杭州城东店)", label:"曲水蘭亭", sx:466, sy:232 },
+};
+
+const DAYS = [
+  { day:1, date:"1/24", wk:"日", tag:"會合", title:"抵達杭州 · 未來科技城宵夜", sub:"兩組航班同步 18:15 降落蕭山機場 T4，會合鎮鴻前往公寓。", note:"", route:["hgh_t4","hotel"],
+    stops:[
+      { time:"18:15", tag:"航班", poi:"hgh_t4", title:"蕭山機場 T4 會合", desc:"國泰 CX962 與台北直飛組同時間抵達，入境大廳會合鎮鴻。" },
+      { time:"19:00", tag:"交通", poi:"hotel", title:"前往杭州萬豪行政公寓", desc:"地鐵 19 號線直達良睦路（約 60 分），或 6 座商務車接機（約 55–70 分）。" },
+      { time:"20:30", tag:"住宿", poi:"hotel", title:"Check-in 杭州萬豪行政公寓", desc:"餘杭區聯創街 89 號 3 幢 EFC 歐美金融城，6 晚固定住宿。" },
+      { time:"21:30", tag:"晚餐", poi:"hotel", title:"EFC 周邊暖胃宵夜", desc:"周邊燒烤、熱炒或外送，先吃飽適應冬夜氣溫。" },
+      { time:"23:30", tag:"休息", poi:"hotel", title:"公寓客廳小酌聊天", desc:"約凌晨 04:00 睡覺，隔天 12:00 起床。" }
+    ]},
+  { day:2, date:"1/25", wk:"一", tag:"西湖", title:"西湖暮色 · 杭幫菜 · 武林夜市", sub:"避開週一閉館場館，安排全年開放的西湖與市區夜生活。", note:"週一提示：大屋頂館內與多數博物館今日休館。", route:["hotel","hangzhou_rest","west_lake","leifeng","wulin_night","huanglong","xinzhouji"],
+    stops:[
+      { time:"13:00", tag:"出發", poi:"hotel", title:"從萬豪前往延安路", desc:"良睦路站搭地鐵 5 號線轉 1 號線龍翔橋，或打車約 35–40 分。" },
+      { time:"13:45", tag:"美食", poi:"hangzhou_rest", title:"杭州酒家（延安路店）", desc:"東坡肉、叫化雞、龍井蝦仁。午市 14:00 截止，晚到改去知味觀總店。" },
+      { time:"15:15", tag:"景點", must:true, poi:"west_lake", title:"西湖湖濱 → 斷橋 → 平湖秋月", desc:"冬日湖面薄霧安靜，可選搭遊船往三潭印月。" },
+      { time:"17:00", tag:"景點", must:true, poi:"leifeng", title:"雷峰塔夕照與點燈", desc:"日落約 17:20，俯瞰西湖暮色。" },
+      { time:"19:00", tag:"夜市", poi:"wulin_night", title:"湖濱銀泰 in77 & 武林夜市", desc:"逛街吃烤串、蔥包燴、臭豆腐。" },
+      { time:"22:00", tag:"酒吧", poi:"huanglong", title:"黃龍商圈精釀 / 雞尾酒", desc:"打車 10 分鐘，適合聊天小酌。" },
+      { time:"01:30", tag:"宵夜", poi:"xinzhouji", title:"新周記（鼓樓店）或燒烤", desc:"吃飽打車 35 分鐘回公寓。" }
+    ]},
+  { day:3, date:"1/26", wk:"二", tag:"大屋頂", title:"安藤忠雄「大屋頂」· 美麗洲堂 · 玉鳥集", sub:"週二平日人少安靜，下午拍到藍調時刻點燈。", note:"曉書館（大屋頂內）免費但需提前一週微信公眾號預約。", route:["hotel","yuniaoji","liangzhu_roof","meilizhou","hotel"],
+    stops:[
+      { time:"13:15", tag:"出發", poi:"hotel", title:"前往良渚文化村", desc:"同屬餘杭區，打車約 25–30 分鐘。" },
+      { time:"13:50", tag:"美食", poi:"yuniaoji", title:"良渚村民食堂 / 玉鳥集午餐", desc:"推薦蔥油拌麵、紅燒肉、筍乾老鴨煲。" },
+      { time:"15:00", tag:"必訪", must:true, poi:"liangzhu_roof", title:"良渚文化藝術中心「大屋頂」", desc:"週二至週日 10:00–21:00。必拍倒影池、三角天窗、旋轉樓梯與二樓落地窗。" },
+      { time:"16:15", tag:"必訪", must:true, poi:"liangzhu_roof", title:"曉書館", desc:"大屋頂文化棟內的極簡閱讀空間，入內請保持安靜。" },
+      { time:"17:00", tag:"景點", poi:"meilizhou", title:"美麗洲教堂 & 大屋頂夜景", desc:"步行約 8 分鐘；17:20 後折返拍倒影池亮燈藍調時刻。" },
+      { time:"18:30", tag:"街區", poi:"yuniaoji", title:"玉鳥集 & 大谷倉單向空間", desc:"選物店、咖啡與小酒館，傍晚燈光氣氛佳。" },
+      { time:"20:30", tag:"放鬆", poi:"hotel", title:"城西火鍋 + 深夜足浴採耳", desc:"足浴會館營業至凌晨 02:00–04:00，結束回公寓。" }
+    ]},
+  { day:4, date:"1/27", wk:"三", tag:"靈隱", title:"靈隱寺 · 龍井村圍爐 · 河坊街", sub:"建議鎮鴻預約 8 小時包車，串起山林寺廟與茶山。", note:"靈隱寺與法喜寺約 17:00–17:30 停止入場，請 13:00 準時出發。", route:["hotel","lingyin","faxi","longjing","hefang","hotel"],
+    stops:[
+      { time:"13:00", tag:"出發", poi:"hotel", title:"包車出發前往靈隱", desc:"車程約 30–35 分鐘，冬季山區保暖省力。" },
+      { time:"13:45", tag:"美食", poi:"lingyin", title:"靈隱旁素麵 / 農家菜", desc:"片兒川、冬筍炒肉、老鴨湯。" },
+      { time:"14:45", tag:"必訪", must:true, poi:"lingyin", title:"靈隱寺 & 飛來峰石窟", desc:"飛來峰與靈隱寺各自購票入場。" },
+      { time:"16:00", tag:"順遊", poi:"faxi", title:"上天竺法喜講寺", desc:"黃牆古寺很好拍，可買御守。" },
+      { time:"16:45", tag:"必訪", must:true, poi:"longjing", title:"龍井村圍爐煮茶", desc:"茶山景觀暖室喝西湖龍井、烤橘子核桃聊天。" },
+      { time:"18:45", tag:"夜景", poi:"hefang", title:"河坊街 & 南宋御街", desc:"看胡慶餘堂與古街燈籠夜景。" },
+      { time:"20:30", tag:"續攤", poi:"hefang", title:"鼓樓江湖菜 + 深夜 KTV", desc:"營業至凌晨 04:00 左右回公寓。" }
+    ]},
+  { day:5, date:"1/28", wk:"四", tag:"運河", title:"中國美院象山校區 · 拱宸橋 · 小河直街", sub:"王澍與隈研吾建築作品，傍晚轉往京杭大運河。", note:"美院寒假入校預約請提前 1–2 天確認；備案為杭州國家版本館或西溪濕地。", route:["hotel","caa_xiangshan","gongchen","xiaohe","hotel"],
+    stops:[
+      { time:"13:15", tag:"出發", poi:"hotel", title:"前往轉塘象山校區", desc:"打車 30–35 分鐘或搭地鐵 6 號線美院象山站。" },
+      { time:"13:50", tag:"必訪", must:true, poi:"caa_xiangshan", title:"中國美術學院（象山校區）", desc:"普利茲克獎建築師王澍設計校舍與隈研吾設計民藝博物館。" },
+      { time:"16:00", tag:"休息", poi:"caa_xiangshan", title:"轉塘咖啡店", desc:"喝杯熱咖啡避寒稍作休息。" },
+      { time:"17:20", tag:"景點", poi:"gongchen", title:"京杭大運河 · 拱宸橋", desc:"黃昏走過百年石拱橋看兩岸亮燈。" },
+      { time:"18:30", tag:"必訪", must:true, poi:"xiaohe", title:"小河直街歷史街區", desc:"臨河老屋紅燈籠，質感小店與餐酒館聚集。" },
+      { time:"20:00", tag:"宵夜", poi:"xiaohe", title:"運河晚餐 → 深夜燒烤大排檔", desc:"吃到凌晨 02:30–03:30 打車回公寓。" }
+    ]},
+  { day:6, date:"1/29", wk:"五", tag:"錢江", title:"西溪濕地 · 錢江新城燈光秀 · 湯泉", sub:"最後一晚四人合體看燈光秀，體力組續戰 24H 湯泉。", note:"國泰組明日 11:25 起飛，建議今晚先打包行李、早點回公寓睡覺。", route:["hotel","xixi","city_balcony","mao","qushui"],
+    stops:[
+      { time:"13:30", tag:"必訪", must:true, poi:"xixi", title:"西溪國家濕地公園", desc:"離萬豪最近，打車 15–20 分。冬日蘆葦配搖櫓船很安靜。" },
+      { time:"16:30", tag:"商圈", poi:"city_balcony", title:"錢江新城來福士 / 萬象城", desc:"咖啡與逛街補貨。" },
+      { time:"19:30", tag:"限定", must:true, poi:"city_balcony", title:"城市陽台燈光秀", desc:"週五、六固定 19:30 與 20:30 兩場（免費）。" },
+      { time:"20:30", tag:"晚餐", poi:"city_balcony", title:"四人合體晚餐", desc:"江景餐廳或餐酒館乾杯。" },
+      { time:"22:30", tag:"夜生活", poi:"mao", title:"MAO Livehouse / 高空 Bar", desc:"依體力自由決定；國泰組可在此後先回萬豪。" },
+      { time:"00:30", tag:"壓軸", must:true, poi:"qushui", title:"24H 湯泉｜曲水蘭亭 / 水裹", desc:"泡湯、汗蒸、水果飲料無限取用，爽到凌晨 04:00。" }
+    ]},
+  { day:7, date:"1/30", wk:"六", tag:"返程", title:"返程日（國泰 11:25 / 直飛 21:25）", sub:"兩組起飛時間相隔 10 小時，可用下方按鈕只看自己組別。", note:"國泰組請務必 08:15–08:30 從公寓出發，勿賴床。", route:["hotel","hgh_t4"], hasTracks:true,
+    stops:[
+      { track:"cx", time:"08:15", tag:"國泰組", poi:"hotel", title:"退房前往蕭山機場 T4", desc:"地鐵 19 號線良睦路直達約 60 分，或預約專車。" },
+      { track:"cx", time:"11:25", tag:"國泰組", poi:"hgh_t4", title:"CX959 起飛（HGH → HKG）", desc:"14:05 抵達香港 T1，轉機 1h40m。" },
+      { track:"cx", time:"15:45", tag:"國泰組", poi:"hgh_t4", title:"CX472 起飛（HKG → TPE）", desc:"17:35 抵達桃園機場 T1。" },
+      { track:"direct", time:"12:00", tag:"直飛組", poi:"hotel", title:"退房寄放行李", desc:"多出半天杭州自由時間。" },
+      { track:"direct", time:"13:00", tag:"直飛組", poi:"west_lake", title:"伴手禮採買", desc:"知味觀、采芝齋、西湖龍井。" },
+      { track:"direct", time:"15:30", tag:"直飛組", poi:"hotel", title:"最後一頓午晚餐 / 足浴", desc:"舒緩 7 天疲勞。" },
+      { track:"direct", time:"18:15", tag:"直飛組", poi:"hotel", title:"領行李前往蕭山機場 T4", desc:"地鐵 19 號線直達或專車，目標 19:30 前報到。" },
+      { track:"direct", time:"21:25", tag:"直飛組", poi:"hgh_t4", title:"直飛返台（HGH → TPE）", desc:"23:20 抵達桃園機場 T2。" }
+    ]}
+];
+
+const PREP = [
+  { id:"p1", t:"預約曉書館（1/26 下午）" },
+  { id:"p2", t:"確認中國美院象山校區入校規定" },
+  { id:"p3", t:"訂 1/24 接機與 1/27 八小時包車" },
+  { id:"p4", t:"支付寶／微信支付綁定台灣信用卡" },
+  { id:"p5", t:"下載高德地圖、大眾點評、美團外賣" },
+  { id:"p6", t:"準備 eSIM／漫遊與檢查台胞證效期" },
+];
+
+let state = { day:1, mapMode:"svg", transMode:"car", gmapFocus:"route", track:"all", activePoi:null, doneStops:{}, donePrep:{} };
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.remove("show"), 2500);
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "light" ? "🌙 深色" : "☀️ 淺色";
+  if (state.mapMode === "svg") renderMap();
+}
+applyTheme("light");
+document.getElementById("themeBtn").addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+});
+
+document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+function switchTab(name) {
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
+}
+
+function isIOS() { return /iPhone|iPad|iPod/i.test(navigator.userAgent); }
+function isAndroid() { return /Android/i.test(navigator.userAgent); }
+
+function getAmapMarkerNative(poiId) {
+  const p = POIS[poiId], [lon, lat] = p.gcj, name = encodeURIComponent(p.name);
+  if (isIOS()) return `iosamap://viewMap?sourceApplication=hz2027&poiname=${name}&lat=${lat}&lon=${lon}&dev=0`;
+  if (isAndroid()) return `androidamap://viewMap?sourceApplication=hz2027&poiname=${name}&lat=${lat}&lon=${lon}&dev=0`;
+  return `https://uri.amap.com/marker?position=${lon},${lat}&name=${name}&src=hz2027&callnative=1`;
+}
+function getAmapRouteNative(routeIds, mode) {
+  const t = mode === "bus" ? 1 : 0, fId = routeIds[0];
+  let tId = routeIds[routeIds.length - 1];
+  if (mode === "bus" && fId === tId && routeIds.length > 2) tId = routeIds[Math.floor(routeIds.length / 2)];
+  const f = POIS[fId], to = POIS[tId];
+  const [slon, slat] = f.gcj, [dlon, dlat] = to.gcj;
+  const sname = encodeURIComponent(f.name), dname = encodeURIComponent(to.name);
+  const vias = (mode === "car" && routeIds.length > 2) ? routeIds.slice(1, -1) : [];
+  if (isIOS()) {
+    let u = `iosamap://path?sourceApplication=hz2027&slat=${slat}&slon=${slon}&sname=${sname}&dlat=${dlat}&dlon=${dlon}&dname=${dname}&dev=0&t=${t}`;
+    if (vias.length) u += `&vian=${vias.length}&vialons=${vias.map(i=>POIS[i].gcj[0]).join("|")}&vialats=${vias.map(i=>POIS[i].gcj[1]).join("|")}&vianames=${vias.map(i=>encodeURIComponent(POIS[i].name)).join("|")}`;
+    return u;
+  }
+  if (isAndroid()) {
+    let u = `androidamap://route/plan/?sourceApplication=hz2027&slat=${slat}&slon=${slon}&sname=${sname}&dlat=${dlat}&dlon=${dlon}&dname=${dname}&dev=0&t=${t}`;
+    if (vias.length) u += `&vian=${vias.length}&vialons=${vias.map(i=>POIS[i].gcj[0]).join("|")}&vialats=${vias.map(i=>POIS[i].gcj[1]).join("|")}&vianames=${vias.map(i=>encodeURIComponent(POIS[i].name)).join("|")}`;
+    return u;
+  }
+  let u = `https://uri.amap.com/navigation?from=${slon},${slat},${sname}&to=${dlon},${dlat},${dname}&mode=${mode==="bus"?"bus":"car"}&policy=${mode==="bus"?0:1}&src=hz2027&callnative=1`;
+  if (vias.length) { const v = POIS[vias[0]]; u += `&via=${v.gcj[0]},${v.gcj[1]},${encodeURIComponent(v.name)}`; }
+  return u;
+}
+function launchNativeAmap(url, toastMsg) {
+  showToast(toastMsg);
+  const start = Date.now();
+  window.location.href = url;
+  if (isIOS() || isAndroid()) {
+    setTimeout(() => {
+      if (document.visibilityState === "visible" && Date.now() - start < 2200) {
+        showToast("若未自動開啟，請確認已安裝高德地圖 App");
+      }
+    }, 1500);
+  }
+}
+window.openAmapMarker = (id) => {
+  const u = getAmapMarkerNative(id);
+  if (isIOS() || isAndroid()) launchNativeAmap(u, `開啟高德地圖 App：${POIS[id].label}`);
+  else window.open(u, "_blank", "noopener");
+  return false;
+};
+window.openAmapRoute = () => {
+  const d = DAYS.find(x => x.day === state.day);
+  const u = getAmapRouteNative(d.route, state.transMode);
+  if (isIOS() || isAndroid()) launchNativeAmap(u, "開啟高德地圖 App 規劃路線");
+  else window.open(u, "_blank", "noopener");
+  return false;
+};
+window.showGoogleInPage = (id) => {
+  state.mapMode = "google"; state.gmapFocus = id; state.activePoi = id;
+  syncMapSeg(); renderMap();
+  document.getElementById("mapCard").scrollIntoView({ behavior: "smooth", block: "center" });
+  showToast(`已切換網頁 Google 地圖：${POIS[id].label}`);
+};
+function googleEmbedUrl(d) {
+  if (state.gmapFocus !== "route" && POIS[state.gmapFocus]) {
+    const p = POIS[state.gmapFocus];
+    return `https://maps.google.com/maps?q=${p.wgs[1]},${p.wgs[0]}&hl=zh-TW&z=15&output=embed`;
+  }
+  const fId = d.route[0]; let tId = d.route[d.route.length - 1];
+  if (fId === tId && d.route.length > 2) tId = d.route[Math.floor(d.route.length / 2)];
+  const f = POIS[fId], t = POIS[tId];
+  return `https://maps.google.com/maps?saddr=${f.wgs[1]},${f.wgs[0]}&daddr=${t.wgs[1]},${t.wgs[0]}&dirflg=${state.transMode==="bus"?"r":"d"}&hl=zh-TW&output=embed`;
+}
+
+function renderDayStrip() {
+  document.getElementById("dayStrip").innerHTML = DAYS.map(d => `
+    <button class="day-btn ${d.day===state.day?"active":""}" onclick="selectDay(${d.day})">
+      <div class="dd">${d.date}</div><div class="dw">週${d.wk}</div><div class="dt">${d.tag}</div>
+    </button>
+  `).join("");
+}
+window.selectDay = (n) => { state.day=n; state.track="all"; state.gmapFocus="route"; state.activePoi=null; renderDayStrip(); renderDay(); renderMap(); };
+function renderDay() {
+  const d = DAYS.find(x => x.day === state.day);
+  document.getElementById("dayCard").innerHTML = `
+    <div class="day-kicker">DAY ${d.day} · ${d.date} (${d.wk})</div>
+    <h2 class="day-title">${d.title}</h2>
+    <p class="day-sub">${d.sub}</p>
+    ${d.note ? `<div class="day-note">${d.note}</div>` : ""}
+  `;
+  const tw = document.getElementById("trackWrap");
+  tw.innerHTML = d.hasTracks ? `<div class="track-row">` + [["all","全部"],["cx","國泰組 11:25"],["direct","直飛組 21:25"]].map(([k,l]) => `<button class="track-btn ${state.track===k?"active":""}" onclick="setTrack('${k}')">${l}</button>`).join("") + `</div>` : "";
+  const stops = d.stops.filter(s => !d.hasTracks || state.track === "all" || s.track === state.track);
+  document.getElementById("timeline").innerHTML = stops.map((s, idx) => {
+    const key = `d${d.day}_${idx}`, done = !!state.doneStops[key];
+    return `
+      <article class="stop-card ${done?"done":""} ${state.activePoi===s.poi?"focus":""}" id="stop-${idx}-${s.poi}">
+        <div class="stop-top">
+          <div class="stop-idx">${idx+1}</div>
+          <div class="stop-main">
+            <div class="stop-time"><span>${s.time}</span><span class="stop-tag ${s.must?"must":""}">${s.tag}</span></div>
+            <h3 class="stop-title">${s.title}</h3>
+            <p class="stop-desc">${s.desc}</p>
+          </div>
+        </div>
+        <div class="stop-foot">
+          <div class="stop-btns">
+            <a class="btn btn-primary btn-sm" href="${getAmapMarkerNative(s.poi)}" onclick="return openAmapMarker('${s.poi}')">高德定位</a>
+            <button class="btn btn-outline btn-sm" onclick="showGoogleInPage('${s.poi}')">Google</button>
+          </div>
+          <label class="chk-lbl"><input type="checkbox" ${done?"checked":""} onchange="toggleStop('${key}', this.checked)"> 完成</label>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+window.setTrack = (k) => { state.track = k; renderDay(); };
+window.toggleStop = (k, v) => { state.doneStops[k] = v; renderDay(); };
+
+document.querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => { state.mapMode = btn.dataset.map; syncMapSeg(); renderMap(); }));
+function syncMapSeg() { document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.map === state.mapMode)); }
+
+function renderSvgMap(d) {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const bg = dark ? "#1b1916" : "#ece8e0";
+  const grid = dark ? "#2b2823" : "#ddd7cb";
+  const water = dark ? "#233738" : "#bfd5d2";
+  const waterEdge = dark ? "#314c4d" : "#9dbab5";
+  const metro = dark ? "#6e8a80" : "#6c8f83";
+  const routeCol = dark ? "#cf966e" : "#8c5a3c";
+  const hotelCol = dark ? "#7da698" : "#2d5a4c";
+  const pinStroke = dark ? "#1b1916" : "#ffffff";
+  const txtMain = dark ? "#f2efe9" : "#1c1917";
+  const txtDim = dark ? "#7c756b" : "#8a8177";
+
+  const line19 = `${POIS.hotel.sx},${POIS.hotel.sy} 200,140 315,126 420,144 ${POIS.hgh_t4.sx},${POIS.hgh_t4.sy}`;
+  const seen = new Map();
+  d.route.forEach((id, i) => { if (!seen.has(id)) seen.set(id, i + 1); });
+  const refs = ["hotel", "liangzhu_roof", "west_lake", "city_balcony", "hgh_t4"];
+  let nodes = "";
+  Object.entries(POIS).forEach(([id, p]) => {
+    const order = seen.get(id), isRoute = order !== undefined;
+    if (!isRoute && !refs.includes(id)) return;
+    const fill = isRoute ? (id === "hotel" ? hotelCol : routeCol) : txtDim;
+    const r = isRoute ? 11 : 4.5;
+    const labelY = p.sy < 68 ? p.sy + 24 : p.sy - 16;
+    const label = id === "hotel" && isRoute ? "公寓" : (isRoute ? `${order}` : "");
+    nodes += `<g style="cursor:pointer" onclick="tapSvgPin('${id}')">`;
+    if (isRoute || state.activePoi === id) nodes += `<circle cx="${p.sx}" cy="${p.sy}" r="${state.activePoi===id?20:16}" fill="${fill}" opacity="0.2"></circle>`;
+    nodes += `<circle cx="${p.sx}" cy="${p.sy}" r="${r}" fill="${fill}" stroke="${pinStroke}" stroke-width="2"></circle>`;
+    if (isRoute) nodes += `<text x="${p.sx}" y="${p.sy + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="${pinStroke}" font-family="-apple-system,sans-serif">${label}</text>`;
+    nodes += `<text x="${p.sx}" y="${labelY}" text-anchor="middle" font-size="${isRoute?12:10.5}" font-weight="${isRoute?700:500}" fill="${isRoute?txtMain:txtDim}" font-family="-apple-system,PingFang TC,sans-serif">${p.label}</text></g>`;
+  });
+  let routeSvg = "";
+  for (let i = 0; i < d.route.length - 1; i++) {
+    const a = POIS[d.route[i]], b = POIS[d.route[i + 1]];
+    routeSvg += `<line x1="${a.sx}" y1="${a.sy}" x2="${b.sx}" y2="${b.sy}" stroke="${routeCol}" stroke-width="3.5" stroke-linecap="round"></line>`;
+  }
+  return `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="100%" height="100%" style="display:block;background:${bg};" preserveAspectRatio="xMidYMid meet">
+      <rect width="600" height="300" fill="${bg}"></rect>
+      <path d="M0 75 H600 M0 150 H600 M0 225 H600 M120 0 V300 M240 0 V300 M360 0 V300 M480 0 V300" stroke="${grid}" stroke-width="1"></path>
+      <path d="M120 305 C210 270, 320 248, 420 212 C495 184, 555 152, 608 134 L608 164 C550 185, 488 214, 418 242 C320 278, 225 296, 175 308 Z" fill="${water}"></path>
+      <path d="M248 0 C252 60, 246 112, 236 156" fill="none" stroke="${water}" stroke-width="6" stroke-linecap="round"></path>
+      <ellipse cx="276" cy="196" rx="28" ry="24" fill="${water}" stroke="${waterEdge}" stroke-width="1.5"></ellipse>
+      <text x="276" y="200" text-anchor="middle" font-size="10" font-weight="600" fill="${waterEdge}" font-family="PingFang TC,sans-serif">西湖</text>
+      <path d="M124 156 C140 146, 168 152, 166 170 C164 182, 134 184, 124 170 Z" fill="${water}" opacity="0.8"></path>
+      <polyline points="${line19}" fill="none" stroke="${metro}" stroke-width="2" stroke-dasharray="5 5" opacity="0.65"></polyline>
+      <text x="488" y="148" font-size="10" font-weight="600" fill="${metro}" font-family="PingFang TC,sans-serif">19號快線</text>
+      <text x="424" y="236" font-size="10" font-weight="600" fill="${waterEdge}" font-family="PingFang TC,sans-serif">錢塘江</text>
+      ${routeSvg}
+      ${nodes}
+    </svg>
+  `;
+}
+window.tapSvgPin = (id) => {
+  state.activePoi = id; renderMap();
+  const el = document.querySelector(`[id$="-${id}"]`);
+  if (el) { document.querySelectorAll(".stop-card").forEach(c => c.classList.remove("focus")); el.classList.add("focus"); el.scrollIntoView({ behavior:"smooth", block:"center" }); }
+};
+function renderMap() {
+  const d = DAYS.find(x => x.day === state.day);
+  const stage = document.getElementById("mapStage"), modeBar = document.getElementById("modeBar");
+  const caption = document.getElementById("mapCaption"), actions = document.getElementById("mapActions");
+  if (state.mapMode === "svg") {
+    modeBar.style.display = "none";
+    stage.innerHTML = renderSvgMap(d);
+    caption.innerHTML = `<span>${state.activePoi ? "已選："+POIS[state.activePoi].label : "點選地標可定位下方行程"}</span><span>共 ${new Set(d.route).size} 個地點</span>`;
+    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${getAmapRouteNative(d.route, state.transMode)}" onclick="return openAmapRoute()">高德 App 導航</a><button class="btn btn-outline" onclick="state.mapMode='google';state.gmapFocus='route';syncMapSeg();renderMap();">Google 內嵌</button>`;
+  } else if (state.mapMode === "amap") {
+    modeBar.style.display = "flex";
+    modeBar.innerHTML = [["car","駕車"],["bus","大眾運輸"]].map(([k,l]) => `<button class="m-btn ${state.transMode===k?"active":""}" onclick="setTransMode('${k}')">${l}</button>`).join("");
+    const routeNames = [...new Set(d.route)].map(id => POIS[id].label).join(" → ");
+    stage.innerHTML = `
+      <div class="map-fallback">
+        <div style="font-weight:800;color:var(--text);font-size:15px;">高德地圖不支援網頁內嵌路線</div>
+        <div>模式：${state.transMode === "bus" ? "大眾運輸" : "駕車"} · ${routeNames}</div>
+        <div>請直接點選下方按鈕喚起高德地圖 App，或切至 Google 查看網頁內嵌地圖。</div>
+      </div>`;
+    caption.innerHTML = `<span>高德 App 喚起模式</span><span>${state.transMode === "bus" ? "公交/地鐵" : "駕車"}</span>`;
+    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${getAmapRouteNative(d.route, state.transMode)}" onclick="return openAmapRoute()">直接開啟高德 App</a><button class="btn btn-outline" onclick="state.mapMode='google';state.gmapFocus='route';syncMapSeg();renderMap();">改看 Google</button>`;
+  } else {
+    modeBar.style.display = "flex";
+    const uniqueIds = [...new Set(d.route)];
+    modeBar.innerHTML = `<button class="m-btn ${state.gmapFocus==="route"?"active":""}" onclick="setGmapFocus('route')">整日路線</button>` + uniqueIds.map(i => `<button class="m-btn ${state.gmapFocus===i?"active":""}" onclick="setGmapFocus('${i}')">${POIS[i].label}</button>`).join("");
+    stage.innerHTML = `<iframe src="${googleEmbedUrl(d)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>`;
+    caption.innerHTML = `<span>Google 地圖 · ${state.gmapFocus==="route"?"整日路線":POIS[state.gmapFocus].label}</span><span>網頁內直接顯示</span>`;
+    actions.innerHTML = `<a class="btn btn-primary" style="flex:1" href="${state.gmapFocus==='route'?getAmapRouteNative(d.route,state.transMode):getAmapMarkerNative(state.gmapFocus)}" onclick="return ${state.gmapFocus==='route'?'openAmapRoute()':`openAmapMarker('${state.gmapFocus}')`}">用高德 App 導航</a><button class="btn btn-outline" onclick="state.mapMode='svg';syncMapSeg();renderMap();">回示意圖</button>`;
+  }
+}
+window.setTransMode = (m) => { state.transMode = m; renderMap(); };
+window.setGmapFocus = (f) => { state.gmapFocus = f; renderMap(); };
+
+document.getElementById("hotelAmapBtn").addEventListener("click", (e) => { e.preventDefault(); openAmapMarker("hotel"); });
+document.getElementById("hotelGmapBtn").addEventListener("click", () => { switchTab("itinerary"); showGoogleInPage("hotel"); });
+
+function renderPrep() {
+  document.getElementById("prepList").innerHTML = PREP.map(it => {
+    const chk = !!state.donePrep[it.id];
+    return `<label class="check-row ${chk?"checked":""}"><input type="checkbox" ${chk?"checked":""} onchange="togglePrep('${it.id}', this.checked)"><span>${it.t}</span></label>`;
+  }).join("");
+}
+window.togglePrep = (id, v) => { state.donePrep[id] = v; renderPrep(); };
+
+function calcBudget() {
+  const f=+sFood.value, dr=+sDrink.value, tr=+sTrans.value, ac=+sAct.value;
+  vFood.textContent="¥"+f; vDrink.textContent="¥"+dr; vTrans.textContent="¥"+tr.toLocaleString(); vAct.textContent="¥"+ac.toLocaleString();
+  const rmb = f*6 + dr*6 + tr + ac;
+  bRmb.textContent = `¥${rmb.toLocaleString()} / 人`;
+  bTwd.textContent = `NT$ ${Math.round(rmb*4.5).toLocaleString()}`;
+}
+["sFood","sDrink","sTrans","sAct"].forEach(id => document.getElementById(id).addEventListener("input", calcBudget));
+
+renderDayStrip(); renderDay(); renderMap(); renderPrep(); calcBudget();
+</script>
+</body>
+</html>
