@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>杭州七天六夜｜杭州見習</title>
+<title>杭州見習</title>
 <style>
   :root, [data-theme="light"] {
     --bg: #f5f2ec;
@@ -57,21 +57,14 @@
     font-size: 12px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
   }
   .subnav {
-    max-width: 960px; margin: 0 auto; padding: 0 16px; display: flex; gap: 18px;
+    max-width: 960px; margin: 0 auto; padding: 0 16px; display: flex; gap: 22px;
     overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line);
   }
   .subnav::-webkit-scrollbar { display: none; }
   .nav-btn { padding: 10px 2px; font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap; border-bottom: 2px solid transparent; }
   .nav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 64px; }
-
-  .hero {
-    margin-bottom: 16px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
-  }
-  .hero-title { font-size: 22px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.25; }
-  .hero-meta { margin-top: 6px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px 64px; }
 
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
@@ -157,23 +150,6 @@
   .dist-table th, .dist-table td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: left; }
   .dist-table th { font-size: 12px; color: var(--muted); font-weight: 600; }
 
-  .checklist { display: flex; flex-direction: column; gap: 8px; }
-  .check-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 11px; background: var(--bg); border: 1px solid var(--line); cursor: pointer; font-size: 14px; }
-  .check-row input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
-  .check-row.checked { opacity: 0.55; text-decoration: line-through; }
-
-  .slider-row { margin-bottom: 12px; font-size: 13.5px; }
-  .slider-row label { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--muted); font-weight: 600; }
-  .slider-row label span { color: var(--text); font-variant-numeric: tabular-nums; }
-  .slider-row input { width: 100%; accent-color: var(--accent); }
-  .total-box { padding: 14px; border-radius: 12px; background: var(--accent-soft); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
-  .total-box .tv { font-size: 23px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
-
-  .step-item { display: flex; gap: 12px; padding: 13px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); margin-bottom: 10px; font-size: 14px; }
-  .step-num { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 800; display: grid; place-items: center; }
-  .step-item h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
-  .step-item p { font-size: 13.5px; color: var(--muted); }
-
   .toast {
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px);
     background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 999px;
@@ -194,22 +170,10 @@
   <nav class="subnav" role="tablist">
     <button class="nav-btn active" data-tab="itinerary">行程</button>
     <button class="nav-btn" data-tab="flights">航班住宿</button>
-    <button class="nav-btn" data-tab="guide">清單預算</button>
-    <button class="nav-btn" data-tab="sites">上架教學</button>
   </nav>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <h1 class="hero-title">杭州七天六夜</h1>
-    <div class="hero-meta">
-      <span>2027/01/24 (日) – 01/30 (六)</span>
-      <span>杭州萬豪行政公寓</span>
-      <span>領隊：鎮鴻</span>
-      <span>必訪：安藤忠雄大屋頂</span>
-    </div>
-  </section>
-
   <section id="tab-itinerary" class="tab-pane active">
     <div class="day-strip" id="dayStrip"></div>
     <div class="day-grid">
@@ -301,38 +265,6 @@
           <tr><td>錢江新城</td><td>45–55 分</td><td>19 轉 9 號線</td></tr>
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <section id="tab-guide" class="tab-pane stack">
-    <div class="two-col">
-      <div class="card"><h2>行前清單</h2><div class="checklist" id="prepList"></div></div>
-      <div class="card">
-        <h2>每人預算試算</h2>
-        <div class="slider-row"><label>餐飲 / 天<span id="vFood">¥320</span></label><input type="range" id="sFood" min="150" max="800" step="10" value="320"></div>
-        <div class="slider-row"><label>酒水娛樂 / 天<span id="vDrink">¥200</span></label><input type="range" id="sDrink" min="0" max="800" step="20" value="200"></div>
-        <div class="slider-row"><label>交通分攤（7 天）<span id="vTrans">¥650</span></label><input type="range" id="sTrans" min="200" max="2000" step="50" value="650"></div>
-        <div class="slider-row"><label>門票 / 湯泉 / 足浴<span id="vAct">¥1,200</span></label><input type="range" id="sAct" min="300" max="3500" step="50" value="1200"></div>
-        <div class="total-box"><div style="font-size:13px;color:var(--muted);font-weight:700;" id="bRmb">¥4,970 / 人</div><div class="tv" id="bTwd">NT$ 22,365</div></div>
-      </div>
-    </div>
-    <div class="card">
-      <h2>實用提醒</h2>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;">
-        ・1 月底杭州氣溫約 2°C–10°C，室內暖氣強，建議洋蔥式穿搭與好走防滑鞋。<br>
-        ・出發前下載高德地圖、大眾點評、美團外賣，並開通支付寶／微信綁卡與 eSIM。<br>
-        ・1/25（週一）大屋頂館內與多數博物館閉館，故行程已安排在 1/26（週二）。
-      </p>
-    </div>
-  </section>
-
-  <section id="tab-sites" class="tab-pane">
-    <div class="card">
-      <h2>上架 Google Sites</h2>
-      <div class="step-item"><div class="step-num">1</div><div><h4>建立空白網站</h4><p>打開 sites.google.com，點選「空白網站」，可將預設頁首刪除讓畫面更乾淨。</p></div></div>
-      <div class="step-item"><div class="step-num">2</div><div><h4>貼入內嵌程式碼</h4><p>右側「插入 → 內嵌 → 內嵌程式碼」，將完整 HTML 複製貼上後插入。</p></div></div>
-      <div class="step-item"><div class="step-num">3</div><div><h4>拉滿寬度與高度</h4><p>拖曳為滿版寬度、高度拉長約 1200–1600px，手機與電腦皆可順暢瀏覽。</p></div></div>
-      <div class="step-item"><div class="step-num">4</div><div><h4>公開連結並阻擋搜尋</h4><p>點右上角「發布」→ 權限設為「所有人（公開）」→ 勾選「要求公開搜尋引擎不要顯示我的網站」→ 發布。</p></div></div>
     </div>
   </section>
 
@@ -436,16 +368,7 @@ const DAYS = [
     ]}
 ];
 
-const PREP = [
-  { id:"p1", t:"預約曉書館（1/26 下午）" },
-  { id:"p2", t:"確認中國美院象山校區入校規定" },
-  { id:"p3", t:"訂 1/24 接機與 1/27 八小時包車" },
-  { id:"p4", t:"支付寶／微信支付綁定台灣信用卡" },
-  { id:"p5", t:"下載高德地圖、大眾點評、美團外賣" },
-  { id:"p6", t:"準備 eSIM／漫遊與檢查台胞證效期" },
-];
-
-let state = { day:1, mapMode:"svg", transMode:"car", gmapFocus:"route", track:"all", activePoi:null, doneStops:{}, donePrep:{} };
+let state = { day:1, mapMode:"svg", transMode:"car", gmapFocus:"route", track:"all", activePoi:null, doneStops:{} };
 
 function showToast(msg) {
   const t = document.getElementById("toast");
@@ -683,24 +606,7 @@ window.setGmapFocus = (f) => { state.gmapFocus = f; renderMap(); };
 document.getElementById("hotelAmapBtn").addEventListener("click", (e) => { e.preventDefault(); openAmapMarker("hotel"); });
 document.getElementById("hotelGmapBtn").addEventListener("click", () => { switchTab("itinerary"); showGoogleInPage("hotel"); });
 
-function renderPrep() {
-  document.getElementById("prepList").innerHTML = PREP.map(it => {
-    const chk = !!state.donePrep[it.id];
-    return `<label class="check-row ${chk?"checked":""}"><input type="checkbox" ${chk?"checked":""} onchange="togglePrep('${it.id}', this.checked)"><span>${it.t}</span></label>`;
-  }).join("");
-}
-window.togglePrep = (id, v) => { state.donePrep[id] = v; renderPrep(); };
-
-function calcBudget() {
-  const f=+sFood.value, dr=+sDrink.value, tr=+sTrans.value, ac=+sAct.value;
-  vFood.textContent="¥"+f; vDrink.textContent="¥"+dr; vTrans.textContent="¥"+tr.toLocaleString(); vAct.textContent="¥"+ac.toLocaleString();
-  const rmb = f*6 + dr*6 + tr + ac;
-  bRmb.textContent = `¥${rmb.toLocaleString()} / 人`;
-  bTwd.textContent = `NT$ ${Math.round(rmb*4.5).toLocaleString()}`;
-}
-["sFood","sDrink","sTrans","sAct"].forEach(id => document.getElementById(id).addEventListener("input", calcBudget));
-
-renderDayStrip(); renderDay(); renderMap(); renderPrep(); calcBudget();
+renderDayStrip(); renderDay(); renderMap();
 </script>
 </body>
 </html>
